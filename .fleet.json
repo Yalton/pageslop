@@ -8,5 +8,6 @@
     "push_main": "owner",
     "merge": "pr",
     "default_branch": "master"
-  }
+  },
+  "verify_command": "npm test"
 }
