@@ -1,0 +1,207 @@
+# arc architecture registry (SPEC.md, "Registry schema").
+# Source of truth for concepts, boundaries, flags and removals. After editing,
+# run 'arc validate' and 'arc render'.
+version: 1
+
+system:
+  name: "pageslop"
+  summary: |
+    Pageslop is a self-hosted bookmark manager built on Next.js and PostgreSQL. Pasted
+    links and tabs saved by its Firefox extension are enriched in the background with
+    title, image, description, tags and category, then monitored for uptime. It exposes
+    a web UI, a REST API and an MCP server for the owner's scripts and agents.
+
+# Things this system deliberately does not do; triage matches keywords.
+#   - id: no-web-ui
+#     text: No browser UI; operators use the CLI.
+#     keywords: [web ui, dashboard, frontend]
+non_goals: []
+
+# Files never subject to placement checks.
+ignore:
+  - "**/*_test.go"
+  - "**/testdata/**"
+  - "**/test_*.py"
+  - "**/*_test.py"
+  - "**/conftest.py"
+  - "**/*.test.ts"
+  - "**/*.spec.ts"
+  - "**/*.test.tsx"
+  - "**/*.spec.tsx"
+  - "**/*.test.js"
+  - "**/*.spec.js"
+  - "**/__tests__/**"
+  - "**/*Tests.cs"
+  - "**/*Test.cs"
+  - "**/Tests/**"
+  - "**/test_*.gd"
+  - "**/*_test.gd"
+  - "vendor/**"
+  - "node_modules/**"
+  - "**/node_modules/**"
+  - "**/__pycache__/**"
+  - "architecture/**"
+  - "likec4.config.json"
+  - "docs/**"
+  - "*.md"
+  - "README*"
+  - "LICENSE*"
+  - ".arch/**"
+  - ".beads/**"
+  - ".beads.*/**"
+  - ".worktrees/**"
+  - ".claude/**"
+  - ".codex/**"
+  - ".opencode/**"
+  - ".agents/**"
+  - ".gemini/**"
+  - ".serena/**"
+  - ".github/**"
+  - ".gitea/**"
+  - ".forgejo/**"
+  - ".gitignore"
+  - ".gitattributes"
+  - ".fleet.json"
+  - ".deploy.json"
+  - ".vapula/**"
+  - ".env.example"
+  - ".env*.example"
+  - ".dockerignore"
+  - "*.example.yaml"
+  - "Dockerfile*"
+  - "compose*.yaml"
+  - "compose*.yml"
+  - "docker-compose*.yml"
+  - "Makefile"
+  - "Justfile"
+  - "go.mod"
+  - "go.sum"
+  - "pyproject.toml"
+  - "uv.lock"
+  - "Cargo.toml"
+  - "Cargo.lock"
+  - "package.json"
+  - "package-lock.json"
+  - "pnpm-lock.yaml"
+  - "tsconfig*.json"
+  - "*.csproj"
+  - "*.sln"
+  - "project.godot"
+  - "**/*.uid"
+  - "**/*.import"
+
+# One entry per domain concept. Each file may be owned by at most one concept,
+# and every glob in paths must match at least one file.
+#   - id: goal
+#     name: Goal
+#     summary: The only representation of an operator goal.
+#     paths: ["internal/goal/**"]
+#     storage: [goals]          # tables / collections / buckets
+#     env: [GOAL_DB_URL]        # env var names owned
+#     aliases: [objective]
+#     reason: Why it exists and why no existing concept could own it.
+#     rules:
+#       - Short, agent-facing rule.
+# Drafts proposed by 'arc init --scan': refine, then drop draft: true.
+concepts:
+  - id: web-app
+    name: Web app
+    summary: Next.js App Router pages, REST API routes, UI components, static assets and request middleware.
+    reason: The request/response surface and UI; separate from domain logic in core and from the background pipeline.
+    env: [CONTACT_EMAIL, NEXT_PUBLIC_EXTENSION_DOCS_URL, NEXT_PUBLIC_MCP_DOCS_URL, NEXT_RUNTIME]
+    paths: ["src/app/**", "src/components/**", "src/types/**", "src/proxy.ts", "src/instrumentation.ts", "public/**"]
+  - id: core
+    name: Core library
+    summary: Link, stash, settings and auth domain logic, validation, network safety, MCP server, API helpers and client hooks.
+    reason: Shared domain logic used by the web app, the worker and the MCP server; keeps routes thin.
+    env: [ALLOW_SIGNUP, NEXT_PUBLIC_ALLOW_SIGNUP, BETTER_AUTH_SECRET, BETTER_AUTH_URL, NEXT_PHASE, SMTP_FROM, SMTP_HOST, SMTP_PASS, SMTP_PORT, SMTP_SECURE, SMTP_USER, TRUSTED_IP_HEADER, TRUSTED_PROXIES]
+    paths:
+      - "src/lib/api/**"
+      - "src/lib/auth/**"
+      - "src/lib/email/**"
+      - "src/lib/hooks/**"
+      - "src/lib/links/**"
+      - "src/lib/mcp/**"
+      - "src/lib/nav/**"
+      - "src/lib/net/**"
+      - "src/lib/settings/**"
+      - "src/lib/stash/**"
+      - "src/lib/swr/**"
+      - "src/lib/utils/**"
+      - "src/lib/validations/**"
+      - "src/lib/env.ts"
+      - "src/lib/security-headers.ts"
+      - "src/lib/utils.ts"
+  - id: pipeline
+    name: Background pipeline
+    summary: pg-boss queue, Puppeteer scraper, rule-based and LLM enrichment, uptime monitor and the worker entry points.
+    reason: Runs in a separate worker process with Chromium; its failure modes and deployment differ from the web app.
+    env: [ENCRYPTION_KEY, SCREENSHOT_DIR, STASH_EXPIRE_DAYS]
+    paths: ["src/lib/queue/**", "src/lib/scraper/**", "src/lib/enrichment/**", "src/lib/monitor/**", "src/workers/**"]
+  - id: data
+    name: Database
+    summary: Drizzle schema access, SQL migrations, migration runner and database init for PostgreSQL.
+    reason: The only owner of persistent schema; migrations must stay in step with the Drizzle schema.
+    storage: [account, api_tokens, import_jobs, link, link_tags, links, raw_content, session, tags, user, verification, "drizzle.__drizzle_migrations"]
+    env: [DATABASE_URL, DATABASE_URL_DIRECT]
+    paths: ["src/lib/db/**", "drizzle/**", "drizzle.config.ts", "scripts/migrate.mjs", "docker/**"]
+  - id: extension
+    name: Firefox extension
+    summary: Autoclose extension that saves idle tabs to the To Revisit inbox through the REST API, then closes them.
+    reason: Separate plain-JS codebase shipped to the browser, not part of the Next.js build.
+    paths: ["extension/**"]
+  - id: tooling
+    name: Build and tooling
+    summary: Setup script, link maintenance script, container entrypoint and build/test configuration.
+    reason: Root-level build, deploy and dev configuration with no domain meaning.
+    env: [NODE_ENV]
+    paths:
+      - "scripts/setup.sh"
+      - "scripts/non-http-links.mjs"
+      - "docker-entrypoint.sh"
+      - "chromium-seccomp.json"
+      - "components.json"
+      - "next.config.ts"
+      - "postcss.config.mjs"
+      - "vitest.config.mts"
+  - id: tests
+    name: Tests
+    summary: Vitest suites, fixtures and shared setup covering all other concepts.
+    reason: Test support files that are not themselves matched by the test-file ignore globs.
+    paths: ["tests/**"]
+
+# Import restrictions: files matching from may not depend on files matching deny.
+#   - id: writes-through-actions
+#     from: ["internal/api/**"]
+#     deny: ["internal/store/**"]
+#     reason: All writes go through internal/actions.
+boundaries: []
+
+# Feature flags; each names its owning concept and an expiry date.
+#   - name: USE_NEW_SCHEDULER
+#     concept: scheduler
+#     purpose: Gate the v2 scheduler during rollout.
+#     expires: 2026-12-01
+flags: []
+
+# Code scheduled for deletion.
+#   - id: old-queue
+#     what: internal/queue (v1 job queue)
+#     paths: ["internal/queue/**"]
+#     replaced_by: scheduler
+#     remove_by: 2026-11-15
+removals: []
+
+limits:
+  file_lines: 1000
+  function_lines: 150
+
+# External tools run by 'arc gate'.
+#   - id: staticcheck
+#     command: ["staticcheck", "./..."]
+#     baseline: true
+checks: []
+
+# true when the repository tracks work in beads: the agent snippet then asks
+# for the bead fields 'arc triage' checks.
+beads: false
