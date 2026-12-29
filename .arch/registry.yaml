@@ -152,12 +152,11 @@ concepts:
     paths: ["extension/**"]
   - id: tooling
     name: Build and tooling
-    summary: Setup script, link maintenance script, container entrypoint and build/test configuration.
+    summary: Setup script, container entrypoint and build/test configuration.
     reason: Root-level build, deploy and dev configuration with no domain meaning.
     env: [NODE_ENV]
     paths:
       - "scripts/setup.sh"
-      - "scripts/non-http-links.mjs"
       - "docker-entrypoint.sh"
       - "chromium-seccomp.json"
       - "components.json"

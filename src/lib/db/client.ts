@@ -7,3 +7,8 @@ const pool = new Pool({
   max: 10,
 })
 export const db = drizzle({ client: pool, schema })
+
+/** Closes the pool, for one-off scripts that must exit when done. */
+export async function closeDb(): Promise<void> {
+  await pool.end()
+}

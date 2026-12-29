@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { nonHttpLinks, NON_HTTP_WHERE } from '../../scripts/non-http-links.mjs'
+import { nonHttpLinks, NON_HTTP_WHERE } from '../../src/lib/db/scripts/non-http-links.mjs'
 
 function fakeClient() {
   const queries: string[] = []
