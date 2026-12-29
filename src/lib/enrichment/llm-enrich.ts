@@ -8,7 +8,18 @@ import Anthropic from '@anthropic-ai/sdk'
 import { stripBoilerplate, type EnrichmentResult, type EnrichInput } from './classify'
 import { CATEGORIES } from '@/types/index'
 
-const MODEL = 'claude-haiku-4-5-20251001'
+/**
+ * The Anthropic model used for enrichment and key checks, read from
+ * ANTHROPIC_MODEL. docker-compose.yml and .env.example set the default, so the
+ * model can change without a code change. Undefined when unset or blank.
+ */
+export function llmModel(): string | undefined {
+  return process.env.ANTHROPIC_MODEL?.trim() || undefined
+}
+
+function missingModel(caller: string): void {
+  console.error(`[${caller}] ANTHROPIC_MODEL is not set; set it in .env (see .env.example)`)
+}
 
 const SYSTEM_PROMPT = `You are a precise content classifier for a bookmark manager.
 Given a web page's URL, title, domain, existing description, body text excerpt, and (optionally) the user's existing tags, produce a JSON object with:
@@ -27,6 +38,11 @@ export async function llmEnrich(
   opts: EnrichInput,
   apiKey: string
 ): Promise<EnrichmentResult | null> {
+  const model = llmModel()
+  if (!model) {
+    missingModel('llmEnrich')
+    return null
+  }
   const client = new Anthropic({ apiKey })
 
   const knownTags = [...(opts.knownTags ?? [])]
@@ -45,7 +61,7 @@ export async function llmEnrich(
 
   try {
     const response = await client.messages.create({
-      model: MODEL,
+      model,
       max_tokens: 300,
       system: SYSTEM_PROMPT,
       messages: [{ role: 'user', content: userContent }],
@@ -71,13 +87,18 @@ export async function llmEnrich(
 /**
  * Validates an Anthropic API key by making a minimal test call.
  * Returns true if the key is valid and the account has credits.
- * Returns false on any error.
+ * Returns false on any error, or when ANTHROPIC_MODEL is not set.
  */
 export async function validateApiKey(apiKey: string): Promise<boolean> {
+  const model = llmModel()
+  if (!model) {
+    missingModel('validateApiKey')
+    return false
+  }
   const client = new Anthropic({ apiKey })
   try {
     await client.messages.create({
-      model: MODEL,
+      model,
       max_tokens: 10,
       messages: [{ role: 'user', content: 'Hi' }],
     })

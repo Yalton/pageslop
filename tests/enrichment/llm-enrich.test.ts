@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { getMockCreate, MockAuthenticationError, MockRateLimitError } from '../setup'
 
 // Valid EnrichInput for tests
@@ -8,6 +8,16 @@ const sampleInput = {
   domain: 'example.com',
   title: 'TypeScript Async Guide',
 }
+
+const TEST_MODEL = 'test-model-from-env'
+
+beforeEach(() => {
+  vi.stubEnv('ANTHROPIC_MODEL', TEST_MODEL)
+})
+
+afterEach(() => {
+  vi.unstubAllEnvs()
+})
 
 const validLLMResponse = {
   content: [
@@ -154,5 +164,44 @@ describe('validateApiKey', () => {
     const { validateApiKey } = await import('@/lib/enrichment/llm-enrich')
     const result = await validateApiKey('sk-ant-invalid-key')
     expect(result).toBe(false)
+  })
+})
+
+describe('model from ANTHROPIC_MODEL', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  it('sends the configured model to the API for enrichment and key checks', async () => {
+    const mockCreate = getMockCreate()
+    mockCreate.mockResolvedValueOnce(validLLMResponse)
+    mockCreate.mockResolvedValueOnce({ content: [{ type: 'text', text: 'Hi' }] })
+
+    const { llmEnrich, validateApiKey } = await import('@/lib/enrichment/llm-enrich')
+    await llmEnrich(sampleInput, 'sk-ant-test-key')
+    await validateApiKey('sk-ant-test-key')
+
+    expect(mockCreate.mock.calls[0][0].model).toBe(TEST_MODEL)
+    expect(mockCreate.mock.calls[1][0].model).toBe(TEST_MODEL)
+  })
+
+  it('trims surrounding whitespace from the configured model', async () => {
+    vi.stubEnv('ANTHROPIC_MODEL', `  ${TEST_MODEL}  `)
+    const { llmModel } = await import('@/lib/enrichment/llm-enrich')
+    expect(llmModel()).toBe(TEST_MODEL)
+  })
+
+  it('skips the API call and returns null or false when the model is unset', async () => {
+    vi.stubEnv('ANTHROPIC_MODEL', '')
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const mockCreate = getMockCreate()
+
+    const { llmEnrich, validateApiKey } = await import('@/lib/enrichment/llm-enrich')
+    expect(await llmEnrich(sampleInput, 'sk-ant-test-key')).toBeNull()
+    expect(await validateApiKey('sk-ant-test-key')).toBe(false)
+
+    expect(mockCreate).not.toHaveBeenCalled()
+    expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining('ANTHROPIC_MODEL is not set'))
+    errorSpy.mockRestore()
   })
 })
