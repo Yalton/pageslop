@@ -136,7 +136,7 @@ concepts:
     name: Background pipeline
     summary: pg-boss queue, Puppeteer scraper, rule-based and LLM enrichment, uptime monitor and the worker entry points.
     reason: Runs in a separate worker process with Chromium; its failure modes and deployment differ from the web app.
-    env: [ENCRYPTION_KEY, SCREENSHOT_DIR, STASH_EXPIRE_DAYS]
+    env: [ANTHROPIC_MODEL, ENCRYPTION_KEY, SCREENSHOT_DIR, STASH_EXPIRE_DAYS]
     paths: ["src/lib/queue/**", "src/lib/scraper/**", "src/lib/enrichment/**", "src/lib/monitor/**", "src/workers/**"]
   - id: data
     name: Database
