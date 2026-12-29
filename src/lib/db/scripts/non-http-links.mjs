@@ -1,7 +1,7 @@
 // Lists links whose URL is not http(s), saved before POST /api/links checked
 // the scheme. Pass --delete to delete them as well.
 //
-//   node --env-file=.env scripts/non-http-links.mjs [--delete]
+//   node --env-file=.env src/lib/db/scripts/non-http-links.mjs [--delete]
 import { pathToFileURL } from 'node:url'
 import pg from 'pg'
 

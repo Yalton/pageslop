@@ -150,14 +150,15 @@ concepts:
     summary: Autoclose extension that saves idle tabs to the To Revisit inbox through the REST API, then closes them.
     reason: Separate plain-JS codebase shipped to the browser, not part of the Next.js build.
     paths: ["extension/**"]
+    talks_to:
+      - {to: web-app, via: "HTTP /api/stash (bearer token)"}
   - id: tooling
     name: Build and tooling
-    summary: Setup script, link maintenance script, container entrypoint and build/test configuration.
+    summary: Setup script, container entrypoint and build/test configuration.
     reason: Root-level build, deploy and dev configuration with no domain meaning.
     env: [NODE_ENV]
     paths:
       - "scripts/setup.sh"
-      - "scripts/non-http-links.mjs"
       - "docker-entrypoint.sh"
       - "chromium-seccomp.json"
       - "components.json"

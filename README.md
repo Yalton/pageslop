@@ -100,7 +100,7 @@ docker compose exec db psql -U pageslop pageslop -c "select id, url from links w
 docker compose exec db psql -U pageslop pageslop -c "delete from links where url !~* '^https?://'"
 ```
 
-Outside Docker, `node --env-file=.env scripts/non-http-links.mjs` lists them and `--delete` deletes them.
+Outside Docker, `node --env-file=.env src/lib/db/scripts/non-http-links.mjs` lists them and `--delete` deletes them.
 
 ### Backups
 

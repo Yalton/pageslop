@@ -14,17 +14,14 @@
  * Everything runs in one transaction. --dry-run prints what would change and
  * rolls back.
  */
-import { drizzle } from 'drizzle-orm/node-postgres'
-import { Pool } from 'pg'
 import { and, eq, inArray, isNull, ne, or, sql } from 'drizzle-orm'
 import * as schema from '../lib/db/schema'
+import { closeDb, db } from '../lib/db/client'
 import { buildTags } from '../lib/enrichment/classify'
 import { planTagCleanup } from '../lib/enrichment/retag'
 import { bodyTextFromHtml } from '../lib/scraper/cheerio'
 
 const dryRun = process.argv.includes('--dry-run')
-const pool = new Pool({ connectionString: process.env.DATABASE_URL! })
-const db = drizzle({ client: pool, schema })
 type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0]
 
 class DryRunRollback extends Error {}
@@ -193,7 +190,7 @@ async function main() {
     if (!(err instanceof DryRunRollback)) throw err
     console.log('[dry run] rolled back, nothing changed')
   } finally {
-    await pool.end()
+    await closeDb()
   }
 }
 

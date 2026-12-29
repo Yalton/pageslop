@@ -3,10 +3,9 @@ import { scrapeUrl } from '../lib/scraper/cheerio'
 import { screenshotUrl } from '../lib/scraper/screenshot'
 import { isRemoteImageUrl, localiseLinkImages } from '../lib/scraper/image-cache'
 import { checkUrl } from '../lib/monitor/check-url'
-import { drizzle } from 'drizzle-orm/node-postgres'
-import { Pool } from 'pg'
 import { eq, sql, and, ne, isNotNull, notLike } from 'drizzle-orm'
 import * as schema from '../lib/db/schema'
+import { db } from '../lib/db/worker-client'
 import { importJobs } from '../lib/db/schema'
 import { enrich } from '../lib/enrichment/classify'
 import { decryptApiKey, reencryptLegacyApiKey } from '../lib/enrichment/crypto'
@@ -15,13 +14,6 @@ import { llmEnrich } from '../lib/enrichment/llm-enrich'
 import { archiveExpiredStash } from '../lib/db/queries/links'
 import { stashExpiryCutoff, stashExpireDays } from '../lib/stash/expiry'
 import { hostForLog } from '../lib/net/log-url'
-
-// DIRECT connection (no -pooler in hostname) — required for pg-boss LISTEN/NOTIFY
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL_DIRECT!,
-  max: 5,
-})
-const db = drizzle({ client: pool, schema })
 
 const boss = new PgBoss({
   connectionString: process.env.DATABASE_URL_DIRECT!,
