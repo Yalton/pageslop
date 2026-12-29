@@ -6,7 +6,7 @@ import userEvent from '@testing-library/user-event'
 import { LinkCard } from '@/components/links/LinkCard'
 import { SearchInput } from '@/components/links/SearchInput'
 import { OPEN_SAVE_DIALOG_EVENT, useLinkShortcuts } from '@/lib/hooks/useLinkShortcuts'
-import type { LinkWithTags } from '@/types'
+import type { LinkWithTags } from '@/lib/db/shared/types'
 
 afterEach(cleanup)
 

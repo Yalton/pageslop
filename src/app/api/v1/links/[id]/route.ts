@@ -9,7 +9,7 @@ import { requireScope, jsonError } from '@/lib/api/bearer'
 import { deleteLink, getLinkWithTags, updateLinkFields } from '@/lib/db/queries/links'
 import { toApiLink } from '@/lib/links/api-link'
 import { MAX_DESCRIPTION_LENGTH } from '@/lib/links/limits'
-import { CATEGORIES, STASH_STATES } from '@/types'
+import { CATEGORIES, STASH_STATES } from '@/lib/db/shared/types'
 
 export async function GET(
   req: Request,

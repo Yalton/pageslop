@@ -7,7 +7,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { CATEGORIES } from '@/types'
+import { CATEGORIES } from '@/lib/db/shared/types'
 
 interface CategorySelectProps {
   value: string | null

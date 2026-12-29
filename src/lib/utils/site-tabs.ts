@@ -1,4 +1,4 @@
-import type { LinkWithTags } from '@/types'
+import type { LinkWithTags } from '@/lib/db/shared/types'
 import { domainKey } from '@/lib/utils/group-links'
 import { type LinkSort } from '@/lib/utils/link-view'
 import { publicImageUrl } from '@/lib/utils/private-host'

@@ -3,7 +3,7 @@ import sharp from 'sharp'
 import { safeFetch } from '../net/ssrf-guard'
 import { readLimited } from '../net/read-limited'
 import { hostForLog } from '../net/log-url'
-import { SCREENSHOT_DIR, cachedImagePath, type ImageKind } from './screenshot-files'
+import { SCREENSHOT_DIR, cachedImagePath, type ImageKind } from '@/lib/db/screenshot-files'
 
 /**
  * Link preview images and favicons are downloaded once by the worker and

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { normalizeUrl } from '@/lib/links/normalize-url'
+import { normalizeUrl } from '@/lib/db/shared/normalize-url'
 
 describe('normalizeUrl', () => {
   it('adds the root slash so a bare host and host/ match', () => {

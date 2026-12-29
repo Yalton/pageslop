@@ -1,7 +1,7 @@
 import { auth } from '@/lib/auth/server'
 import { headers } from 'next/headers'
 import { deleteUserAccount } from '@/lib/db/queries/users'
-import { removeScreenshots } from '@/lib/scraper/screenshot-files'
+import { removeScreenshots } from '@/lib/db/screenshot-files'
 
 export async function DELETE(req: Request): Promise<Response> {
   const requestHeaders = await headers()

@@ -23,7 +23,7 @@ import { cn } from '@/lib/utils'
 import { CategoryLabel, categoryColor, categoryTabSlot } from '@/components/links/CategoryLabel'
 import { isHttpUrl } from '@/lib/links/http-url'
 import { openExternal } from '@/lib/links/open-external'
-import type { LinkWithTags } from '@/types'
+import type { LinkWithTags } from '@/lib/db/shared/types'
 import { publicImageUrl } from '@/lib/utils/private-host'
 
 /**

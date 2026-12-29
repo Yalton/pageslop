@@ -10,7 +10,7 @@ import {
   openAllUrls,
   CLIENT_STASH_EXPIRE_DAYS,
 } from '@/lib/stash/revisit'
-import type { LinkWithTags, StashState } from '@/types'
+import type { LinkWithTags, StashState } from '@/lib/db/shared/types'
 
 const DAY = 86_400_000
 

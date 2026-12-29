@@ -46,7 +46,7 @@ import { useLinks } from '@/lib/hooks/useLinks'
 import { useViewEnterAnimation } from '@/lib/hooks/useViewEnterAnimation'
 import { useLinkShortcuts } from '@/lib/hooks/useLinkShortcuts'
 import { viewTransitionKey } from '@/lib/utils/view-transition'
-import type { LinkWithTags, StashState } from '@/types'
+import type { LinkWithTags, StashState } from '@/lib/db/shared/types'
 
 /** 'grouped' is sections per category, 'site' sections per website. */
 type ViewMode = 'grid' | 'list' | 'grouped' | 'site'

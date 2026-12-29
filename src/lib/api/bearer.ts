@@ -1,5 +1,5 @@
 import { authenticateBearer } from '@/lib/auth/api-token'
-import type { TokenScope } from '@/lib/auth/token-scopes'
+import type { TokenScope } from '@/lib/db/shared/token-scopes'
 
 /** A JSON error body `{ error }` with the given status. */
 export function jsonError(status: number, message: string, headers?: HeadersInit): Response {

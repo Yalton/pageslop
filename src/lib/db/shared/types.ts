@@ -1,3 +1,4 @@
+// Leaf module: imports nothing from the app's other layers (app, core, pipeline, db queries).
 export type LinkStatus = 'pending' | 'ready' | 'error'
 export type UptimeStatus = 'unchecked' | 'up' | 'down'
 export type EnrichmentSource = 'rule' | 'llm' | 'llm_failed' | null

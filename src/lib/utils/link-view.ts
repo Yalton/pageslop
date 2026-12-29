@@ -1,4 +1,4 @@
-import type { LinkWithTags, UptimeStatus } from '@/types'
+import type { LinkWithTags, UptimeStatus } from '@/lib/db/shared/types'
 import { domainKey } from '@/lib/utils/group-links'
 
 /**

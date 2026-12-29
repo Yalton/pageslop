@@ -4,7 +4,7 @@ import { LINK_DEFAULTS } from '../fixtures/link-defaults'
 // so they still get the mocks, and the tests' dynamic imports hit the cache.
 import '@/app/api/export/json/route'
 import '@/app/api/export/html/route'
-import type { LinkWithTags } from '@/types'
+import type { LinkWithTags } from '@/lib/db/shared/types'
 
 // ---- generateNetscapeHTML tests ----
 

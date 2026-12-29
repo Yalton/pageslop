@@ -5,7 +5,7 @@ import { X } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { tagPillClass } from '@/components/links/tag-pill'
 import { cn } from '@/lib/utils'
-import type { Tag } from '@/types'
+import type { Tag } from '@/lib/db/shared/types'
 
 interface TagEditorProps {
   linkId: string

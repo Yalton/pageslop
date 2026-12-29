@@ -1,7 +1,7 @@
 import { db } from '@/lib/db/client'
 import { apiTokens } from '@/lib/db/schema'
 import { and, desc, eq } from 'drizzle-orm'
-import type { TokenScope } from '@/lib/auth/token-scopes'
+import type { TokenScope } from '@/lib/db/shared/token-scopes'
 
 export interface ApiTokenSummary {
   id: string

@@ -20,7 +20,7 @@ import {
   TOKEN_SCOPE_LABELS,
   isTokenScope,
   type TokenScope,
-} from '@/lib/auth/token-scopes'
+} from '@/lib/db/shared/token-scopes'
 
 const TOKENS_URL = '/api/settings/tokens'
 // Self-hosters of a fork can point this at their own docs.

@@ -1,4 +1,4 @@
-import type { LinkWithTags } from '@/types'
+import type { LinkWithTags } from '@/lib/db/shared/types'
 
 /**
  * Client-side mirror of STASH_EXPIRE_DAYS. The server value lives in

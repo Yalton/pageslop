@@ -25,7 +25,7 @@ import {
   type GraphNode,
   type GraphLink,
 } from './graphUtils'
-import type { LinkWithTags, Link } from '@/types'
+import type { LinkWithTags, Link } from '@/lib/db/shared/types'
 import { PageSpinner } from '@/components/ui/spinner'
 import { publicImageUrl } from '@/lib/utils/private-host'
 

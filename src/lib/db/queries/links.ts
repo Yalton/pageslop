@@ -1,10 +1,10 @@
 import { db } from '@/lib/db/client'
 import { links, rawContent, linkTags, tags } from '@/lib/db/schema'
 import { eq, and, or, desc, ilike, inArray, isNull, lt, sql, type SQL } from 'drizzle-orm'
-import type { LinkSource, LinkWithTags, StashState, Tag } from '@/types'
-import { normalizeUrl } from '@/lib/links/normalize-url'
-import { encodeCursor, type LinkCursor } from '@/lib/links/cursor'
-import { removeScreenshots } from '@/lib/scraper/screenshot-files'
+import type { LinkSource, LinkWithTags, StashState, Tag } from '@/lib/db/shared/types'
+import { normalizeUrl } from '@/lib/db/shared/normalize-url'
+import { encodeCursor, type LinkCursor } from '@/lib/db/shared/cursor'
+import { removeScreenshots } from '@/lib/db/screenshot-files'
 
 /**
  * List all links eligible for uptime monitoring.

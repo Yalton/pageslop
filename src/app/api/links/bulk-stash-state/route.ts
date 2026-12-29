@@ -11,7 +11,7 @@ import { z } from 'zod'
 import { auth } from '@/lib/auth/server'
 import { headers } from 'next/headers'
 import { bulkSetStashState } from '@/lib/db/queries/links'
-import { STASH_STATES } from '@/types'
+import { STASH_STATES } from '@/lib/db/shared/types'
 
 const MAX_IDS = 500
 

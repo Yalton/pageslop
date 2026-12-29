@@ -1,4 +1,4 @@
-import type { LinkWithTags } from '@/types'
+import type { LinkWithTags } from '@/lib/db/shared/types'
 
 /**
  * Escape HTML special characters for safe insertion into HTML attributes and text.

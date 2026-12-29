@@ -5,7 +5,7 @@ import sharp from 'sharp'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { configureSafeFetch } from '@/lib/net/ssrf-guard'
 import { cacheImage, decodeIco, localiseLinkImages } from '@/lib/scraper/image-cache'
-import { cachedImagePath } from '@/lib/scraper/screenshot-files'
+import { cachedImagePath } from '@/lib/db/screenshot-files'
 
 const LINK = '11111111-1111-1111-1111-111111111111'
 

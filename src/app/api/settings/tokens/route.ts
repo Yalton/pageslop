@@ -12,7 +12,7 @@ import { auth } from '@/lib/auth/server'
 import { headers } from 'next/headers'
 import { generateToken } from '@/lib/auth/api-token'
 import { createApiToken, listApiTokens } from '@/lib/db/queries/api-tokens'
-import { DEFAULT_TOKEN_SCOPES, TOKEN_SCOPES, normalizeScopes } from '@/lib/auth/token-scopes'
+import { DEFAULT_TOKEN_SCOPES, TOKEN_SCOPES, normalizeScopes } from '@/lib/db/shared/token-scopes'
 
 const createTokenSchema = z.object({
   name: z.string().trim().min(1).max(100),

@@ -2,7 +2,7 @@ import { mkdtemp, readdir, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { cachedImagePath, removeScreenshots, screenshotFilePath } from '@/lib/scraper/screenshot-files'
+import { cachedImagePath, removeScreenshots, screenshotFilePath } from '@/lib/db/screenshot-files'
 
 describe('removeScreenshots', () => {
   it('deletes the named links\' screenshots and leaves the rest', async () => {

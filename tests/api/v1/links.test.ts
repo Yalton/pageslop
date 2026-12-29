@@ -26,8 +26,8 @@ vi.mock('@/lib/queue/quota', () => ({
   IMPORT_IN_PROGRESS_MESSAGE: 'An import is still being fetched',
 }))
 
-import { encodeCursor } from '@/lib/links/cursor'
-import type { LinkWithTags } from '@/types'
+import { encodeCursor } from '@/lib/db/shared/cursor'
+import type { LinkWithTags } from '@/lib/db/shared/types'
 
 const ALL_SCOPES = ['stash', 'links:read', 'links:write', 'links:manage']
 

@@ -10,7 +10,7 @@ import { requireScope, jsonError } from '@/lib/api/bearer'
 import { findDuplicate, getLinkWithTags, insertLink, listLinksPage } from '@/lib/db/queries/links'
 import { enqueueScrapeJob } from '@/lib/queue/boss'
 import { checkScrapeQuota } from '@/lib/queue/quota'
-import { decodeCursor } from '@/lib/links/cursor'
+import { decodeCursor } from '@/lib/db/shared/cursor'
 import { toApiLink } from '@/lib/links/api-link'
 import { isHttpUrl } from '@/lib/links/http-url'
 

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { LINK_DEFAULTS } from '../fixtures/link-defaults'
 import { filterLinks } from '@/lib/utils/search'
-import type { LinkWithTags } from '@/types'
+import type { LinkWithTags } from '@/lib/db/shared/types'
 
 // Test fixture: 5 links with varying titles, descriptions, domains, tags, and categories
 const fixtures: LinkWithTags[] = [

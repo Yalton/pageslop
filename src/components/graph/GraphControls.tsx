@@ -1,6 +1,6 @@
 'use client'
 
-import { CATEGORIES } from '@/types'
+import { CATEGORIES } from '@/lib/db/shared/types'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { CATEGORY_COLORS } from './graphUtils'
