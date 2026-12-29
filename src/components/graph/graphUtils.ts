@@ -1,4 +1,4 @@
-import { LinkWithTags, CATEGORIES } from '@/types'
+import { LinkWithTags, CATEGORIES } from '@/lib/db/shared/types'
 import { isVisibleInAllLinks } from '@/lib/utils/all-links-filter'
 
 export interface GraphNode {

@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { PATCH, DELETE as deleteLinkRoute } from '@/app/api/v1/links/[id]/route'
 import { POST as addTag } from '@/app/api/v1/links/[id]/tags/route'
 import { DELETE as removeTag } from '@/app/api/v1/links/[id]/tags/[name]/route'
-import type { LinkWithTags } from '@/types'
+import type { LinkWithTags } from '@/lib/db/shared/types'
 
 vi.mock('@/lib/auth/api-token', () => ({ authenticateBearer: vi.fn() }))
 vi.mock('@/lib/db/queries/links', () => ({ getLinkWithTags: vi.fn(), updateLinkFields: vi.fn(), deleteLink: vi.fn() }))

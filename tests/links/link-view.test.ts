@@ -21,7 +21,7 @@ import {
   DEFAULT_LINK_VIEW,
   statusOptions,
 } from '@/lib/utils/link-view'
-import type { LinkWithTags } from '@/types'
+import type { LinkWithTags } from '@/lib/db/shared/types'
 
 const tag = (name: string) => ({ id: name, userId: 'u1', name, source: 'user' as const })
 

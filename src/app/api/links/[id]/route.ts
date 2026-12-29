@@ -2,7 +2,7 @@ import { auth } from '@/lib/auth/server'
 import { headers } from 'next/headers'
 import { deleteLink, updateLinkFields } from '@/lib/db/queries/links'
 import { MAX_DESCRIPTION_LENGTH } from '@/lib/links/limits'
-import { CATEGORIES, STASH_STATES, type StashState } from '@/types'
+import { CATEGORIES, STASH_STATES, type StashState } from '@/lib/db/shared/types'
 
 export async function DELETE(
   req: Request,

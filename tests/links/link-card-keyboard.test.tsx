@@ -4,7 +4,7 @@ import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { LinkCard } from '@/components/links/LinkCard'
 import { LinkCardList } from '@/components/links/LinkCardList'
-import type { LinkWithTags } from '@/types'
+import type { LinkWithTags } from '@/lib/db/shared/types'
 
 afterEach(cleanup)
 

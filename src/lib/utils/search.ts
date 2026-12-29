@@ -1,4 +1,4 @@
-import type { LinkWithTags } from '@/types'
+import type { LinkWithTags } from '@/lib/db/shared/types'
 
 /**
  * Filter links by an optional tag filter (exact match) and optional search query (substring).

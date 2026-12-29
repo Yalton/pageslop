@@ -88,7 +88,7 @@ export const links = pgTable('links', {
 }))
 
 // Bearer tokens for the browser extension and the /api/v1 REST API. Only the SHA-256 hex hash
-// of the raw token is stored. scopes holds TokenScope values (src/lib/auth/token-scopes.ts);
+// of the raw token is stored. scopes holds TokenScope values (src/lib/db/shared/token-scopes.ts);
 // the default keeps tokens made before scopes existed working for the extension only.
 export const apiTokens = pgTable('api_tokens', {
   id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),

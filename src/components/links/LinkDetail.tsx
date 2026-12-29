@@ -22,7 +22,7 @@ import { UptimeDot } from '@/components/links/UptimeDot'
 import { EnrichmentBadge } from '@/components/links/EnrichmentBadge'
 import { domainToHue } from '@/lib/utils/domain-color'
 import { openExternal } from '@/lib/links/open-external'
-import type { Link, LinkWithTags } from '@/types'
+import type { Link, LinkWithTags } from '@/lib/db/shared/types'
 import { publicImageUrl } from '@/lib/utils/private-host'
 
 interface LinkDetailProps {

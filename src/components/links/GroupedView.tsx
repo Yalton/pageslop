@@ -9,7 +9,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import type { LinkSort } from '@/lib/utils/link-view'
 import { LinkCard } from '@/components/links/LinkCard'
 import { LinkCardList } from '@/components/links/LinkCardList'
-import type { LinkWithTags } from '@/types'
+import type { LinkWithTags } from '@/lib/db/shared/types'
 import type { SelectionProps } from '@/components/links/SelectCheckbox'
 import { CATEGORY_COLORS } from '@/components/graph/graphUtils'
 

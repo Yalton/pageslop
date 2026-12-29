@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { LINK_DEFAULTS } from '../fixtures/link-defaults'
 import { groupLinks } from '@/lib/utils/group-links'
-import type { LinkWithTags } from '@/types'
+import type { LinkWithTags } from '@/lib/db/shared/types'
 
 // Reuse similar fixtures focused on categories
 const makeLink = (

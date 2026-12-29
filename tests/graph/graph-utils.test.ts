@@ -28,7 +28,7 @@ import {
   type GraphLink,
   type GraphData,
 } from '@/components/graph/graphUtils'
-import { CATEGORIES, type LinkWithTags, type Tag } from '@/types'
+import { CATEGORIES, type LinkWithTags, type Tag } from '@/lib/db/shared/types'
 
 // Helper to create a minimal LinkWithTags
 function makeLink(

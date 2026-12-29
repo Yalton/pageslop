@@ -5,7 +5,7 @@ import { and, eq } from 'drizzle-orm'
 import { auth } from '@/lib/auth/server'
 import { db } from '@/lib/db/client'
 import { links } from '@/lib/db/schema'
-import { IMAGE_KINDS, type ImageKind, cachedImagePath } from '@/lib/scraper/screenshot-files'
+import { IMAGE_KINDS, type ImageKind, cachedImagePath } from '@/lib/db/screenshot-files'
 
 /** GET /api/images/:id/:kind — a link's cached preview image or favicon (see image-cache.ts). */
 export async function GET(

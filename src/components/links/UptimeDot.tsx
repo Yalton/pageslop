@@ -2,7 +2,7 @@
 
 import { formatDistanceToNow } from 'date-fns'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
-import type { UptimeStatus } from '@/types'
+import type { UptimeStatus } from '@/lib/db/shared/types'
 
 const colorMap: Record<UptimeStatus, string> = {
   unchecked: 'bg-muted-foreground/40',

@@ -10,16 +10,16 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js'
 import { z } from 'zod'
-import type { TokenScope } from '@/lib/auth/token-scopes'
+import type { TokenScope } from '@/lib/db/shared/token-scopes'
 import { deleteLink, findDuplicate, getLinkWithTags, insertLink, listLinksPage, updateLinkFields } from '@/lib/db/queries/links'
 import { deleteLinkTag, linkTagToLink, listTagsWithCount, upsertTag } from '@/lib/db/queries/tags'
 import { enqueueScrapeJob } from '@/lib/queue/boss'
 import { checkScrapeQuota } from '@/lib/queue/quota'
-import { decodeCursor } from '@/lib/links/cursor'
+import { decodeCursor } from '@/lib/db/shared/cursor'
 import { toApiLink } from '@/lib/links/api-link'
 import { isHttpUrl } from '@/lib/links/http-url'
 import { MAX_DESCRIPTION_LENGTH, MAX_TAG_NAME_LENGTH } from '@/lib/links/limits'
-import { CATEGORIES, STASH_STATES } from '@/types'
+import { CATEGORIES, STASH_STATES } from '@/lib/db/shared/types'
 
 export interface McpAuth {
   userId: string

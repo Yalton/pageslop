@@ -1,4 +1,4 @@
-import type { LinkWithTags, StashState } from '@/types'
+import type { LinkWithTags, StashState } from '@/lib/db/shared/types'
 
 /**
  * Next selection after clicking `id`. A plain click toggles it. A shift-click

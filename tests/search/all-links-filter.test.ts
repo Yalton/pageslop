@@ -6,7 +6,7 @@ import {
   isArchived,
   isVisibleInAllLinks,
 } from '@/lib/utils/all-links-filter'
-import type { LinkWithTags, StashState } from '@/types'
+import type { LinkWithTags, StashState } from '@/lib/db/shared/types'
 
 function makeLink(id: string, stashState: StashState | null): LinkWithTags {
   return {

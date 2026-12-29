@@ -1,4 +1,4 @@
-import type { LinkWithTags } from '@/types'
+import type { LinkWithTags } from '@/lib/db/shared/types'
 
 /**
  * The public shape of a link in /api/v1 (and anything else exposing links

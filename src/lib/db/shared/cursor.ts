@@ -1,3 +1,4 @@
+// Leaf module: imports nothing from the app's other layers (app, core, pipeline, db queries).
 /**
  * Opaque keyset cursor for paging links newest first.
  *

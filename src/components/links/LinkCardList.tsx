@@ -23,7 +23,7 @@ import { isArchived } from '@/lib/utils/all-links-filter'
 import { cn } from '@/lib/utils'
 import { isHttpUrl } from '@/lib/links/http-url'
 import { openExternal } from '@/lib/links/open-external'
-import type { LinkWithTags } from '@/types'
+import type { LinkWithTags } from '@/lib/db/shared/types'
 import { publicImageUrl } from '@/lib/utils/private-host'
 
 interface LinkCardListProps extends SelectionProps {

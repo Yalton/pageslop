@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { getTableConfig } from 'drizzle-orm/pg-core'
 import { links, apiTokens } from '@/lib/db/schema'
-import { STASH_STATES } from '@/types'
-import type { LinkSource, StashState, Link } from '@/types'
+import { STASH_STATES } from '@/lib/db/shared/types'
+import type { LinkSource, StashState, Link } from '@/lib/db/shared/types'
 
 describe('STASH_STATES', () => {
   it('lists exactly inbox, read, kept, archived in that order', () => {

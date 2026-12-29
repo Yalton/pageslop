@@ -10,7 +10,7 @@
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js'
 import { authenticateBearer } from '@/lib/auth/api-token'
 import { jsonError } from '@/lib/api/bearer'
-import { createMcpServer } from '@/lib/mcp/server'
+import { createMcpServer } from '@/app/api/mcp/server'
 
 export const dynamic = 'force-dynamic'
 

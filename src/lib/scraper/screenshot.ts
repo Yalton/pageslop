@@ -2,7 +2,7 @@ import puppeteer, { type Browser } from 'puppeteer'
 import { mkdir } from 'node:fs/promises'
 import { type GuardedProxy, startGuardedProxy } from '../net/guarded-proxy'
 import { validateUrl } from '../net/ssrf-guard'
-import { SCREENSHOT_DIR, screenshotFilePath } from './screenshot-files'
+import { SCREENSHOT_DIR, screenshotFilePath } from '@/lib/db/screenshot-files'
 import { hostForLog } from '../net/log-url'
 
 

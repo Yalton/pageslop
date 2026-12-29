@@ -7,7 +7,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip'
-import type { EnrichmentSource } from '@/types'
+import type { EnrichmentSource } from '@/lib/db/shared/types'
 
 interface EnrichmentBadgeProps {
   source: EnrichmentSource

@@ -1,3 +1,4 @@
+// Leaf module: imports nothing from the app's other layers (app, core, pipeline, db queries).
 /**
  * Canonical form of a URL, used as the saved value and the duplicate key.
  *

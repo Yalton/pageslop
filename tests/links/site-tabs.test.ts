@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { LINK_DEFAULTS } from '../fixtures/link-defaults'
 import { groupLinksBySite, siteFavicons } from '@/lib/utils/site-tabs'
-import type { LinkWithTags } from '@/types'
+import type { LinkWithTags } from '@/lib/db/shared/types'
 
 const makeLink = (id: string, over: Partial<LinkWithTags> = {}): LinkWithTags => ({
   id,

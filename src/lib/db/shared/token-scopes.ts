@@ -1,3 +1,4 @@
+// Leaf module: imports nothing from the app's other layers (app, core, pipeline, db queries).
 /**
  * What an API token may do. Kept free of server-only imports so the
  * Settings UI can use the same list.

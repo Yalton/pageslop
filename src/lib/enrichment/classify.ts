@@ -3,7 +3,7 @@
  * Provides tag extraction, categorization, and the main enrich() entry point.
  */
 
-import { CATEGORIES } from '@/types/index'
+import { CATEGORIES } from '@/lib/db/shared/types'
 import { getDomainCategory, getDomainHints } from './domain-hints'
 import { extractDescription } from './describe'
 import { isTopicSignal, isTopicTag, matchTopics } from './topics'

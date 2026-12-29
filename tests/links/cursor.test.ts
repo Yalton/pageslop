@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { encodeCursor, decodeCursor } from '@/lib/links/cursor'
+import { encodeCursor, decodeCursor } from '@/lib/db/shared/cursor'
 
 describe('link list cursor', () => {
   it('round-trips a full-precision timestamp and id', () => {

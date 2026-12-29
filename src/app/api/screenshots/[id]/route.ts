@@ -5,7 +5,7 @@ import { and, eq } from 'drizzle-orm'
 import { auth } from '@/lib/auth/server'
 import { db } from '@/lib/db/client'
 import { links } from '@/lib/db/schema'
-import { screenshotFilePath } from '@/lib/scraper/screenshot-files'
+import { screenshotFilePath } from '@/lib/db/screenshot-files'
 
 
 export async function GET(

@@ -6,7 +6,7 @@
 
 import Anthropic from '@anthropic-ai/sdk'
 import { stripBoilerplate, type EnrichmentResult, type EnrichInput } from './classify'
-import { CATEGORIES } from '@/types/index'
+import { CATEGORIES } from '@/lib/db/shared/types'
 
 /**
  * The Anthropic model used for enrichment and key checks, read from

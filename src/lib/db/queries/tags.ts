@@ -1,7 +1,7 @@
 import { db } from '@/lib/db/client'
 import { tags, linkTags, links } from '@/lib/db/schema'
 import { eq, and, or, isNull, inArray, sql } from 'drizzle-orm'
-import type { Tag } from '@/types'
+import type { Tag } from '@/lib/db/shared/types'
 
 /**
  * Upsert a tag by (userId, name). Normalizes name to lowercase trim.

@@ -106,14 +106,14 @@ ignore:
 concepts:
   - id: web-app
     name: Web app
-    summary: Next.js App Router pages, REST API routes, UI components, static assets and request middleware.
+    summary: Next.js App Router pages, REST API routes, the MCP server, UI components, static assets and request middleware.
     reason: The request/response surface and UI; separate from domain logic in core and from the background pipeline.
     env: [CONTACT_EMAIL, NEXT_PUBLIC_EXTENSION_DOCS_URL, NEXT_PUBLIC_MCP_DOCS_URL, NEXT_RUNTIME]
-    paths: ["src/app/**", "src/components/**", "src/types/**", "src/proxy.ts", "src/instrumentation.ts", "public/**"]
+    paths: ["src/app/**", "src/components/**", "src/proxy.ts", "src/instrumentation.ts", "public/**"]
   - id: core
     name: Core library
-    summary: Link, stash, settings and auth domain logic, validation, network safety, MCP server, API helpers and client hooks.
-    reason: Shared domain logic used by the web app, the worker and the MCP server; keeps routes thin.
+    summary: Link, stash, settings and auth domain logic, validation, network safety, API helpers and client hooks.
+    reason: Shared domain logic used by the web app, the MCP server and the worker; keeps routes thin.
     env: [ALLOW_SIGNUP, NEXT_PUBLIC_ALLOW_SIGNUP, BETTER_AUTH_SECRET, BETTER_AUTH_URL, NEXT_PHASE, SMTP_FROM, SMTP_HOST, SMTP_PASS, SMTP_PORT, SMTP_SECURE, SMTP_USER, TRUSTED_IP_HEADER, TRUSTED_PROXIES]
     paths:
       - "src/lib/api/**"
@@ -121,7 +121,6 @@ concepts:
       - "src/lib/email/**"
       - "src/lib/hooks/**"
       - "src/lib/links/**"
-      - "src/lib/mcp/**"
       - "src/lib/nav/**"
       - "src/lib/net/**"
       - "src/lib/settings/**"
@@ -136,14 +135,14 @@ concepts:
     name: Background pipeline
     summary: pg-boss queue, Puppeteer scraper, rule-based and LLM enrichment, uptime monitor and the worker entry points.
     reason: Runs in a separate worker process with Chromium; its failure modes and deployment differ from the web app.
-    env: [ANTHROPIC_MODEL, ENCRYPTION_KEY, SCREENSHOT_DIR, STASH_EXPIRE_DAYS]
+    env: [ANTHROPIC_MODEL, ENCRYPTION_KEY, STASH_EXPIRE_DAYS]
     paths: ["src/lib/queue/**", "src/lib/scraper/**", "src/lib/enrichment/**", "src/lib/monitor/**", "src/workers/**"]
   - id: data
     name: Database
-    summary: Drizzle schema access, SQL migrations, migration runner and database init for PostgreSQL.
+    summary: Drizzle schema access, SQL migrations, migration runner, database init, link screenshot files, and the shared link types and helpers in src/lib/db/shared (a leaf).
     reason: The only owner of persistent schema; migrations must stay in step with the Drizzle schema.
     storage: [account, api_tokens, import_jobs, link, link_tags, links, raw_content, session, tags, user, verification, "drizzle.__drizzle_migrations"]
-    env: [DATABASE_URL, DATABASE_URL_DIRECT]
+    env: [DATABASE_URL, DATABASE_URL_DIRECT, SCREENSHOT_DIR]
     paths: ["src/lib/db/**", "drizzle/**", "drizzle.config.ts", "scripts/migrate.mjs", "docker/**"]
   - id: extension
     name: Firefox extension

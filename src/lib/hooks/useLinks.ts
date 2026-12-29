@@ -2,7 +2,7 @@
 import { useMemo, useSyncExternalStore } from 'react'
 import useSWR, { type KeyedMutator } from 'swr'
 import { toast } from 'sonner'
-import type { Link, LinkWithDuplicate, LinkWithTags, SaveLinksRequest, StashState } from '@/types'
+import type { Link, LinkWithDuplicate, LinkWithTags, SaveLinksRequest, StashState } from '@/lib/db/shared/types'
 import { createPendingDeletes } from '@/lib/links/pending-deletes'
 import { jsonFetcher as fetcher } from '@/lib/swr/fetcher'
 

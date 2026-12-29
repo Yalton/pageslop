@@ -1,4 +1,4 @@
-import type { Link } from '@/types'
+import type { Link } from '@/lib/db/shared/types'
 
 // Column defaults for a fresh, never-enriched, never-checked link. Spread
 // into a fixture so it stays a full Link when the table gains columns.

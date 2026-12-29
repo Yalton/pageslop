@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { groupByDomain } from '@/lib/utils/group-links'
-import type { LinkWithTags } from '@/types'
+import type { LinkWithTags } from '@/lib/db/shared/types'
 
 const makeLink = (
   id: string,

@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from 'node:crypto'
 import { findTokenByHash, touchApiToken } from '@/lib/db/queries/api-tokens'
-import { normalizeScopes, type TokenScope } from '@/lib/auth/token-scopes'
+import { normalizeScopes, type TokenScope } from '@/lib/db/shared/token-scopes'
 
 export const TOKEN_PREFIX = 'ps_'
 

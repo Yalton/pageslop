@@ -6,7 +6,7 @@ vi.mock('@/lib/auth/server', () => ({
 }))
 vi.mock('next/headers', () => ({ headers: vi.fn(() => new Headers()) }))
 vi.mock('@/lib/db/queries/users', () => ({ deleteUserAccount: vi.fn() }))
-vi.mock('@/lib/scraper/screenshot-files', () => ({ removeScreenshots: vi.fn() }))
+vi.mock('@/lib/db/screenshot-files', () => ({ removeScreenshots: vi.fn() }))
 
 const mockSession = { user: { id: 'user-1', email: 'test@example.com' }, session: {} as never }
 
@@ -48,7 +48,7 @@ describe('DELETE /api/settings/account', () => {
   it('deletes the account and its screenshots with the right password', async () => {
     const { auth } = await import('@/lib/auth/server')
     const { deleteUserAccount } = await import('@/lib/db/queries/users')
-    const { removeScreenshots } = await import('@/lib/scraper/screenshot-files')
+    const { removeScreenshots } = await import('@/lib/db/screenshot-files')
     vi.mocked(auth.api.getSession).mockResolvedValueOnce(mockSession as never)
     vi.mocked(auth.api.verifyPassword).mockResolvedValueOnce({ status: true } as never)
     vi.mocked(deleteUserAccount).mockResolvedValueOnce(['link-1', 'link-2'])

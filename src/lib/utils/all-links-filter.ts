@@ -1,4 +1,4 @@
-import type { LinkWithTags } from '@/types'
+import type { LinkWithTags } from '@/lib/db/shared/types'
 
 /**
  * All Links, the graph and tag counts show user-saved links and stash links the

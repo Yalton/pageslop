@@ -4,8 +4,8 @@ import { insertLink, findDuplicate, listLinksWithTags } from '@/lib/db/queries/l
 import { enqueueScrapeJob } from '@/lib/queue/boss'
 import { checkScrapeQuota } from '@/lib/queue/quota'
 import { parseUrls } from '@/lib/links/parse-urls'
-import { normalizeUrl } from '@/lib/links/normalize-url'
-import type { SaveLinksRequest, LinkWithDuplicate } from '@/types'
+import { normalizeUrl } from '@/lib/db/shared/normalize-url'
+import type { SaveLinksRequest, LinkWithDuplicate } from '@/lib/db/shared/types'
 
 /** Most URLs one save request may contain, matching the bulk link routes. */
 const MAX_URLS = 500

@@ -26,7 +26,7 @@ vi.mock('@/lib/db/client', () => ({ db: { select: h.select } }))
 import { PgDialect } from 'drizzle-orm/pg-core'
 import type { SQL } from 'drizzle-orm'
 import { listLinksPage } from '@/lib/db/queries/links'
-import { decodeCursor } from '@/lib/links/cursor'
+import { decodeCursor } from '@/lib/db/shared/cursor'
 
 const render = (fragment: unknown) => new PgDialect().sqlToQuery(fragment as SQL)
 

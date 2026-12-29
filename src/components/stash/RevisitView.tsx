@@ -22,7 +22,7 @@ import {
   rowMeta,
   selectRevisitLinks,
 } from '@/lib/stash/revisit'
-import type { LinkWithTags, StashState } from '@/types'
+import type { LinkWithTags, StashState } from '@/lib/db/shared/types'
 import { publicImageUrl } from '@/lib/utils/private-host'
 
 type GroupMode = 'domain' | 'topic'
