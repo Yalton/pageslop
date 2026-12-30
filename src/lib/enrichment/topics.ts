@@ -232,6 +232,20 @@ function parseUrl(url: string | null | undefined): URL | null {
   }
 }
 
+/**
+ * Percent-decode a URL path for word matching. A saved URL can carry
+ * malformed percent-encoding ("/100%", "/%E0%A4%A") that the URL parser
+ * accepts but decodeURIComponent rejects with URIError; fall back to the
+ * raw path so enrichment still runs on the host and title words.
+ */
+function decodePath(pathname: string): string {
+  try {
+    return decodeURIComponent(pathname)
+  } catch {
+    return pathname
+  }
+}
+
 function hostMatches(host: string, hosts: string[] | undefined): boolean {
   return (hosts ?? []).some((h) => host === h || host.endsWith(`.${h}`))
 }
@@ -253,7 +267,7 @@ export function matchTopics(input: TopicInput): string[] {
   const host = parsed?.hostname.toLowerCase().replace(/^www\./, '') ?? ''
   // Host labels minus the TLD, plus path segments: "dash.cloudflare.com/x" -> "dash cloudflare x".
   const urlText = parsed
-    ? normalize(`${host.split('.').slice(0, -1).join(' ')} ${decodeURIComponent(parsed.pathname)}`)
+    ? normalize(`${host.split('.').slice(0, -1).join(' ')} ${decodePath(parsed.pathname)}`)
     : ' '
   const title = normalize(input.title ?? '')
   // A description holding markup is a leaked bot-challenge page, not a summary.
