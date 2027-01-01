@@ -57,7 +57,6 @@ COPY --from=prod-deps /app/node_modules ./node_modules
 # Copy worker source + libs it imports
 COPY --from=builder /app/src/workers ./src/workers
 COPY --from=builder /app/src/lib ./src/lib
-COPY --from=builder /app/src/types ./src/types
 
 # Committed migrations and the script the entrypoint runs to apply them
 COPY --from=builder /app/drizzle ./drizzle
