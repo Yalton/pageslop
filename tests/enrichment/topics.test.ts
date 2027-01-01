@@ -9,6 +9,18 @@ describe('matchTopics', () => {
     expect(matchTopics({ title: 'Pi-hole flowController', url: 'http://192.168.50.78/admin' })).toContain('self-hosted')
   })
 
+  it('does not throw on a URL path with malformed percent-encoding', () => {
+    // Such URLs parse and can be saved, but decodeURIComponent(pathname)
+    // throws URIError on them; enrichment must fall back to the raw path
+    // (host words still match) instead of failing the scrape job.
+    expect(
+      matchTopics({ title: 'x', url: 'https://social.example.net/%E0%A4%A' }),
+    ).toContain('social')
+    expect(matchTopics({ title: 'Jellyfin', url: 'https://example.com/100%' })).toContain(
+      'self-hosted',
+    )
+  })
+
   it('finds social from a host label', () => {
     expect(matchTopics({ title: 'Postiz Register', url: 'https://social.example.net' })).toContain('social')
   })
