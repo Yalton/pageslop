@@ -24,7 +24,7 @@ jobs:
           go-version: stable
           cache: false
       - name: Install arc
-        run: go install github.com/Yalton/arc/cmd/arc@v0.4.1
+        run: go install github.com/Yalton/arc/cmd/arc@v0.5.0
       - name: arc gate (pull request)
         if: github.event_name == 'pull_request'
         env:
